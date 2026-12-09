@@ -1,0 +1,448 @@
+{
+  "datasets": {
+    "train_rows": 19082,
+    "validation_rows": 2526,
+    "final_test_rows": 15507
+  },
+  "pca": {
+    "n_components": 5,
+    "eigenvalues": [
+      3.017,
+      1.821,
+      1.119,
+      0.9886,
+      0.9213,
+      0.6576,
+      0.3698,
+      0.08661,
+      0.01937
+    ],
+    "explained_variance_ratio_pct": [
+      33.52,
+      20.23,
+      12.43,
+      10.98,
+      10.24,
+      7.306,
+      4.109,
+      0.9623,
+      0.2153
+    ],
+    "cumulative_variance_pct_at_q": 87.41,
+    "thresholds": {
+      "T2": 38.95,
+      "Q": 38.35,
+      "percentile": 99.5,
+      "source": "validation rows with fault_label != 'pH disturbance'"
+    },
+    "event_rules": {
+      "persistence_rows": 10,
+      "gap_tolerance_rows": 2,
+      "order": "persistence filter on raw runs, then gap merge"
+    },
+    "windows": [
+      {
+        "name": "pH disturbance",
+        "start_row": 706,
+        "end_row": 855,
+        "detected": true,
+        "coverage_pct": 69.33
+      },
+      {
+        "name": "low air + high CO2",
+        "start_row": 5094,
+        "end_row": 5468,
+        "detected": true,
+        "coverage_pct": 97.87
+      },
+      {
+        "name": "low air + high CO2",
+        "start_row": 10897,
+        "end_row": 11446,
+        "detected": true,
+        "coverage_pct": 100.0
+      },
+      {
+        "name": "high air",
+        "start_row": 13323,
+        "end_row": 13922,
+        "detected": true,
+        "coverage_pct": 98.17
+      }
+    ],
+    "events": [
+      {
+        "start_row": 705,
+        "end_row": 809,
+        "rows": 105,
+        "label": "pH disturbance",
+        "original_sample_span": [
+          1399,
+          1607
+        ]
+      },
+      {
+        "start_row": 5094,
+        "end_row": 5460,
+        "rows": 367,
+        "label": "low air + high CO2",
+        "original_sample_span": [
+          10101,
+          10833
+        ]
+      },
+      {
+        "start_row": 9887,
+        "end_row": 9930,
+        "rows": 44,
+        "label": "extra event",
+        "original_sample_span": [
+          19531,
+          19617
+        ]
+      },
+      {
+        "start_row": 10863,
+        "end_row": 11467,
+        "rows": 605,
+        "label": "low air + high CO2",
+        "original_sample_span": [
+          21483,
+          22691
+        ]
+      },
+      {
+        "start_row": 13318,
+        "end_row": 13911,
+        "rows": 594,
+        "label": "high air",
+        "original_sample_span": [
+          26391,
+          27577
+        ]
+      }
+    ],
+    "extra_event_diagnostics": [
+      {
+        "rows": [
+          9887,
+          9930
+        ],
+        "persistence_rows": 44,
+        "original_sample_span": [
+          19531,
+          19617
+        ],
+        "max_T2": 43.41,
+        "max_Q": 1.064,
+        "mean_abs_z_by_sensor": {
+          "Corrected  air volume": 0.5383,
+          "Corrected CO2": 0.135,
+          "PT0105": 0.0696,
+          "TIC0211": 0.6903,
+          "TT0113": 4.384,
+          "LIC0129": 4.313,
+          "AIC0413": 1.012,
+          "AT0409": 0.6735,
+          "P-1 Power": 0.9879
+        }
+      }
+    ],
+    "contributions": [
+      {
+        "event": "pH disturbance (rows 705-809)",
+        "shares_pct": {
+          "Corrected  air volume": 5.343,
+          "Corrected CO2": 0.3177,
+          "PT0105": 0.4522,
+          "TIC0211": 4.386,
+          "TT0113": 0.1698,
+          "LIC0129": 0.06314,
+          "AIC0413": 26.73,
+          "AT0409": 55.82,
+          "P-1 Power": 6.716
+        }
+      },
+      {
+        "event": "low air + high CO2 (rows 5094-5460)",
+        "shares_pct": {
+          "Corrected  air volume": 56.72,
+          "Corrected CO2": 6.329,
+          "PT0105": 14.16,
+          "TIC0211": 8.065,
+          "TT0113": 0.001695,
+          "LIC0129": 0.3656,
+          "AIC0413": 5.75,
+          "AT0409": 3.881,
+          "P-1 Power": 4.728
+        }
+      },
+      {
+        "event": "extra event (rows 9887-9930)",
+        "shares_pct": {
+          "Corrected  air volume": 28.93,
+          "Corrected CO2": 3.549,
+          "PT0105": 41.61,
+          "TIC0211": 0.149,
+          "TT0113": 0.2597,
+          "LIC0129": 0.7858,
+          "AIC0413": 10.16,
+          "AT0409": 4.33,
+          "P-1 Power": 10.23
+        }
+      },
+      {
+        "event": "low air + high CO2 (rows 10863-11467)",
+        "shares_pct": {
+          "Corrected  air volume": 55.94,
+          "Corrected CO2": 7.347,
+          "PT0105": 13.47,
+          "TIC0211": 9.386,
+          "TT0113": 0.007316,
+          "LIC0129": 0.42,
+          "AIC0413": 6.047,
+          "AT0409": 3.524,
+          "P-1 Power": 3.862
+        }
+      },
+      {
+        "event": "high air (rows 13318-13911)",
+        "shares_pct": {
+          "Corrected  air volume": 57.04,
+          "Corrected CO2": 2.833,
+          "PT0105": 12.91,
+          "TIC0211": 3.282,
+          "TT0113": 0.0356,
+          "LIC0129": 0.1374,
+          "AIC0413": 7.389,
+          "AT0409": 3.463,
+          "P-1 Power": 12.92
+        }
+      }
+    ],
+    "alarm_burden_pct": 0.9543
+  },
+  "threshold_study": {
+    "k_95pct_variance": 7,
+    "self_violation_training_pct": {
+      "T2": 2.798,
+      "Q": 4.486
+    },
+    "strategies": [
+      {
+        "name": "A: analytical F/Jackson-Mudholkar (k=7, alpha=1%)",
+        "T2_limit": 18.49,
+        "Q_limit": 0.6222,
+        "recall": 4,
+        "n_events": 30,
+        "n_extra_events": 26,
+        "burden_pct": 50.39
+      },
+      {
+        "name": "B: 99th pct of TRAINING stats (k=7)",
+        "T2_limit": 52.64,
+        "Q_limit": 0.8048,
+        "recall": 4,
+        "n_events": 27,
+        "n_extra_events": 22,
+        "burden_pct": 39.83
+      },
+      {
+        "name": "C: 99.5th pct of validation-normal (q=5, primary)",
+        "T2_limit": 38.95,
+        "Q_limit": 38.35,
+        "recall": 4,
+        "n_events": 5,
+        "n_extra_events": 1,
+        "burden_pct": 0.9543
+      }
+    ],
+    "conclusion": "threshold discipline matters more than model choice: all strategies detect 4/4, but only the validation-normal percentile keeps the alarm burden near 1 %"
+  },
+  "autoencoder": {
+    "architecture": "9-6-2-6-9 tanh MLP (sklearn MLPRegressor)",
+    "representative_seed": 1,
+    "seeds": {
+      "0": {
+        "threshold": 7.602,
+        "n_iter": 357,
+        "recall": 4,
+        "n_extra_events": 0,
+        "burden_pct": 0.5856,
+        "thermal_excursion_max_score": 1.831,
+        "events": [
+          {
+            "start_row": 705,
+            "end_row": 813,
+            "label": "pH disturbance"
+          },
+          {
+            "start_row": 5081,
+            "end_row": 5460,
+            "label": "low air + high CO2"
+          },
+          {
+            "start_row": 10877,
+            "end_row": 11467,
+            "label": "low air + high CO2"
+          },
+          {
+            "start_row": 13318,
+            "end_row": 13911,
+            "label": "high air"
+          }
+        ]
+      },
+      "1": {
+        "threshold": 9.354,
+        "n_iter": 318,
+        "recall": 4,
+        "n_extra_events": 0,
+        "burden_pct": 0.4482,
+        "thermal_excursion_max_score": 8.211,
+        "events": [
+          {
+            "start_row": 705,
+            "end_row": 809,
+            "label": "pH disturbance"
+          },
+          {
+            "start_row": 5094,
+            "end_row": 5460,
+            "label": "low air + high CO2"
+          },
+          {
+            "start_row": 10877,
+            "end_row": 11467,
+            "label": "low air + high CO2"
+          },
+          {
+            "start_row": 13318,
+            "end_row": 13911,
+            "label": "high air"
+          }
+        ]
+      },
+      "2": {
+        "threshold": 10.5,
+        "n_iter": 400,
+        "recall": 4,
+        "n_extra_events": 0,
+        "burden_pct": 0.4193,
+        "thermal_excursion_max_score": 2.067,
+        "events": [
+          {
+            "start_row": 705,
+            "end_row": 811,
+            "label": "pH disturbance"
+          },
+          {
+            "start_row": 5094,
+            "end_row": 5460,
+            "label": "low air + high CO2"
+          },
+          {
+            "start_row": 10877,
+            "end_row": 11467,
+            "label": "low air + high CO2"
+          },
+          {
+            "start_row": 13318,
+            "end_row": 13911,
+            "label": "high air"
+          }
+        ]
+      }
+    },
+    "representative_contributions": [
+      {
+        "event": "pH disturbance (rows 705-809)",
+        "shares_pct": {
+          "Corrected  air volume": 0.007232,
+          "Corrected CO2": 5.4,
+          "PT0105": 0.05802,
+          "TIC0211": 0.3699,
+          "TT0113": 0.016,
+          "LIC0129": 0.02584,
+          "AIC0413": 0.1446,
+          "AT0409": 93.86,
+          "P-1 Power": 0.1196
+        }
+      },
+      {
+        "event": "low air + high CO2 (rows 5094-5460)",
+        "shares_pct": {
+          "Corrected  air volume": 86.95,
+          "Corrected CO2": 7.92,
+          "PT0105": 0.005652,
+          "TIC0211": 0.08769,
+          "TT0113": 0.1322,
+          "LIC0129": 2.214,
+          "AIC0413": 1.72,
+          "AT0409": 0.5678,
+          "P-1 Power": 0.4067
+        }
+      },
+      {
+        "event": "low air + high CO2 (rows 10877-11467)",
+        "shares_pct": {
+          "Corrected  air volume": 85.32,
+          "Corrected CO2": 10.4,
+          "PT0105": 0.02391,
+          "TIC0211": 0.1212,
+          "TT0113": 0.131,
+          "LIC0129": 1.487,
+          "AIC0413": 1.532,
+          "AT0409": 0.5421,
+          "P-1 Power": 0.4466
+        }
+      },
+      {
+        "event": "high air (rows 13318-13911)",
+        "shares_pct": {
+          "Corrected  air volume": 96.13,
+          "Corrected CO2": 0.01897,
+          "PT0105": 0.6212,
+          "TIC0211": 0.0636,
+          "TT0113": 0.2129,
+          "LIC0129": 2.601,
+          "AIC0413": 0.01594,
+          "AT0409": 0.2239,
+          "P-1 Power": 0.1089
+        }
+      }
+    ]
+  },
+  "latent_metric_study": {
+    "description": "OR-rule of reconstruction error and 2D bottleneck Mahalanobis distance (99.5th pct validation-normal thresholds each)",
+    "per_seed": {
+      "0": {
+        "latent_threshold": 28.4,
+        "thermal_excursion_max_d2": 0.3472,
+        "thermal_excursion_recovered": false,
+        "recall": 4,
+        "n_extra_events": 0,
+        "burden_pct": 0.7447,
+        "burden_pct_recon_only": 0.5856
+      },
+      "1": {
+        "latent_threshold": 18.33,
+        "thermal_excursion_max_d2": 0.5289,
+        "thermal_excursion_recovered": false,
+        "recall": 4,
+        "n_extra_events": 1,
+        "burden_pct": 0.7013,
+        "burden_pct_recon_only": 0.4482
+      },
+      "2": {
+        "latent_threshold": 20.25,
+        "thermal_excursion_max_d2": 0.1708,
+        "thermal_excursion_recovered": false,
+        "recall": 4,
+        "n_extra_events": 1,
+        "burden_pct": 0.7157,
+        "burden_pct_recon_only": 0.4193
+      }
+    }
+  }
+}

@@ -1,0 +1,121 @@
+=== PCA model (fitted on training data only) ===
+  eigenvalues: 3.017, 1.821, 1.119, 0.989, 0.921, 0.658, 0.370, 0.087, 0.019
+  PC1 explains 33.52 %; q = 5 PCs cumulative 87.41 %
+  thresholds (99.5th pct of validation-normal): T2lim = 38.95, Qlim = 38.35
+
+=== PCA alarm events on final test (gap tolerance 2 rows, persistence 10 rows) ===
+  rows   705-809   (105 samples)  -> pH disturbance
+  rows  5094-5460  (367 samples)  -> low air + high CO2
+  rows  9887-9930  ( 44 samples)  -> extra event
+  rows 10863-11467 (605 samples)  -> low air + high CO2
+  rows 13318-13911 (594 samples)  -> high air
+  window pH disturbance       rows 706-855: DETECTED, 69.3 % of samples flagged
+  window low air + high CO2   rows 5094-5468: DETECTED, 97.9 % of samples flagged
+  window low air + high CO2   rows 10897-11446: DETECTED, 100.0 % of samples flagged
+  window high air             rows 13323-13922: DETECTED, 98.2 % of samples flagged
+  extra events: 1, alarm burden (weak_anomaly_label == 0 rows): 0.95 %
+  extra event rows 9887-9930 (44 rows; original_sample 19531-19617, span 86 sample units): max T2 = 43.4 (lim 39.0), max Q = 1.1 (lim 38.4); top |z|: TT0113 4.4, LIC0129 4.3, AIC0413 1.0
+
+=== PCA residual contributions per event (top 3 sensors) ===
+  pH disturbance (rows 705-809): AT0409 55.8 %, AIC0413 26.7 %, P-1 6.7 %
+  low air + high CO2 (rows 5094-5460): Air flow 56.7 %, PT0105 14.2 %, TIC0211 8.1 %
+  extra event (rows 9887-9930): PT0105 41.6 %, Air flow 28.9 %, P-1 10.2 %
+  low air + high CO2 (rows 10863-11467): Air flow 55.9 %, PT0105 13.5 %, TIC0211 9.4 %
+  high air (rows 13318-13911): Air flow 57.0 %, P-1 12.9 %, PT0105 12.9 %
+
+=== Threshold-strategy comparison (final test, identical event logic) ===
+  strategy                                           T2lim    Qlim recall  extra   burden
+  A: analytical F/Jackson-Mudholkar (k=7, alpha=1%)   18.49    0.62 4/4       26   50.39 %
+  B: 99th pct of TRAINING stats (k=7)                52.64    0.80 4/4       22   39.83 %
+  C: 99.5th pct of validation-normal (q=5, primary)   38.95   38.35 4/4        1    0.95 %
+  self-violation diagnostic (strategy A limits on TRAINING data): T2 2.80 %, Q 4.49 % vs nominal 1.00 % -> the Gaussian single-regime assumption fails on multi-regime training data
+  conclusion: threshold discipline matters more than model choice: all strategies detect 4/4, but only the validation-normal percentile keeps the alarm burden near 1 %
+
+=== Autoencoder 9-6-2-6-9 (tanh), seeds 0/1/2 ===
+  seed 0: threshold 7.60 (357 iters), recall 4/4, extra 0, burden 0.59 %, max score on thermal excursion 1.83
+    event rows   705-813   -> pH disturbance
+    event rows  5081-5460  -> low air + high CO2
+    event rows 10877-11467 -> low air + high CO2
+    event rows 13318-13911 -> high air
+  seed 1: threshold 9.35 (318 iters), recall 4/4, extra 0, burden 0.45 %, max score on thermal excursion 8.21
+    event rows   705-809   -> pH disturbance
+    event rows  5094-5460  -> low air + high CO2
+    event rows 10877-11467 -> low air + high CO2
+    event rows 13318-13911 -> high air
+  seed 2: threshold 10.50 (400 iters), recall 4/4, extra 0, burden 0.42 %, max score on thermal excursion 2.07
+    event rows   705-811   -> pH disturbance
+    event rows  5094-5460  -> low air + high CO2
+    event rows 10877-11467 -> low air + high CO2
+    event rows 13318-13911 -> high air
+  representative seed for single-seed figures: 1 (median threshold 9.35)
+  seed 1 contributions per event (top 3 sensors):
+    pH disturbance (rows 705-809): AT0409 93.9 %, CO2 flow 5.4 %, TIC0211 0.4 %
+    low air + high CO2 (rows 5094-5460): Air flow 86.9 %, CO2 flow 7.9 %, LIC0129 2.2 %
+    low air + high CO2 (rows 10877-11467): Air flow 85.3 %, CO2 flow 10.4 %, AIC0413 1.5 %
+    high air (rows 13318-13911): Air flow 96.1 %, LIC0129 2.6 %, PT0105 0.6 %
+
+=== Latent-distance T2-analogue (Mahalanobis in the 2D bottleneck, OR-rule with reconstruction error) ===
+  seed 0: latent threshold 28.40, thermal excursion max d2 0.35 -> recovered: no; OR-rule recall 4/4, burden 0.74 % (recon-only 0.59 %), extra events 0
+  seed 1: latent threshold 18.33, thermal excursion max d2 0.53 -> recovered: no; OR-rule recall 4/4, burden 0.70 % (recon-only 0.45 %), extra events 1
+  seed 2: latent threshold 20.25, thermal excursion max d2 0.17 -> recovered: no; OR-rule recall 4/4, burden 0.72 % (recon-only 0.42 %), extra events 1
+  outcome: thermal excursion recovered on 0/3 seeds (a negative result is also a finding — reported either way)
+
+=== Summary: PCA vs autoencoder on larger_test_dataset.csv ===
+  method          recall  extra   burden  thresholds
+  PCA T2|Q       4/4         1    0.95 %  T2 39.0 / Q 38.4
+  AE seed 0      4/4         0    0.59 %  MSE 7.60
+  AE seed 1      4/4         0    0.45 %  MSE 9.35
+  AE seed 2      4/4         0    0.42 %  MSE 10.50
+
+Figures written to outputs/; machine-readable results in results_summary.json
+
+=== Verification against expected baseline results ===
+  [PASS] lambda1 = 3.017: 3.017
+  [PASS] lambda2 = 1.821: 1.821
+  [PASS] PC1 = 33.52 %: 33.52 %
+  [PASS] cum. 5 PCs = 87.41 %: 87.41 %
+  [PASS] T2lim = 38.95: 38.95
+  [PASS] Qlim = 38.35: 38.35
+  [PASS] PCA recall 4/4: 4/4
+  [PASS] pH disturbance coverage = 69.3 %: 69.3 %
+  [PASS] low air + high CO2 coverage = 97.9 %: 97.9 %
+  [PASS] low air + high CO2 coverage = 100.0 %: 100.0 %
+  [PASS] high air coverage = 98.2 %: 98.2 %
+  [PASS] PCA burden = 0.95 %: 0.95 %
+  [PASS] total PCA alarm events = 5: 5
+  [PASS] extra events = rows 9887-9930 only: [(9887, 9930)]
+  [PASS] extra event original_sample span = 19531-19617: (19531, 19617)
+  [PASS] extra event T2-only (max T2 = 43.4, max Q = 1.1): max T2 43.4, max Q 1.1
+  [PASS] extra event |z| TT0113 = 4.4: 4.4
+  [PASS] extra event |z| LIC0129 = 4.3: 4.3
+  [PASS] pH disturbance: AT0409 = 55.8 %: 55.8 %
+  [PASS] pH disturbance: AIC0413 = 26.7 %: 26.7 %
+  [PASS] low air 1: Air flow = 56.7 %: 56.7 %
+  [PASS] low air 1: PT0105 = 14.2 %: 14.2 %
+  [PASS] low air 2: Air flow = 55.9 %: 55.9 %
+  [PASS] low air 2: PT0105 = 13.5 %: 13.5 %
+  [PASS] high air: Air flow = 57.0 %: 57.0 %
+  [PASS] 95 % variance rule -> k = 7: k = 7
+  [PASS] self-violation ~2.8 % T2 / ~4.5 % Q: T2 2.80 %, Q 4.49 %
+  [PASS] all threshold strategies detect 4/4: 4/4, 4/4, 4/4
+  [PASS] strategy A: burden 40-55 %, >20 false events: 50.4 %, 26 false events
+  [PASS] strategy B: burden ~40-55 %, >20 false events: 39.8 %, 22 false events
+  [PASS] strategy C (primary): 1 extra event: 1
+  [PASS] AE seed 0 recall 4/4: 4/4
+  [PASS] AE seed 0 0 extra events: 0: []
+  [PASS] AE seed 0 burden 0.42-0.59 %: 0.59 %
+  [PASS] AE seed 0 threshold ~7.6: 7.60
+  [PASS] AE seed 0 silent on thermal excursion (rows 9887-9930): max score 1.83 < threshold 7.60
+  [PASS] AE seed 1 recall 4/4: 4/4
+  [PASS] AE seed 1 0 extra events: 0: []
+  [PASS] AE seed 1 burden 0.42-0.59 %: 0.45 %
+  [PASS] AE seed 1 threshold ~9.35: 9.35
+  [PASS] AE seed 1 silent on thermal excursion (rows 9887-9930): max score 8.21 < threshold 9.35
+  [PASS] AE seed 2 recall 4/4: 4/4
+  [PASS] AE seed 2 0 extra events: 0: []
+  [PASS] AE seed 2 burden 0.42-0.59 %: 0.42 %
+  [PASS] AE seed 2 threshold ~10.5: 10.50
+  [PASS] AE seed 2 silent on thermal excursion (rows 9887-9930): max score 2.07 < threshold 10.50
+  [PASS] representative seed (median threshold) = 1: seed 1
+  [PASS] seed-1 near-miss on thermal excursion ~8.2 (stays visible): 8.21
+  -> 0 deviation(s) from expected results
