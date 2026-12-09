@@ -1,0 +1,18 @@
+========================================================================
+Photobioreactor optimal control  [GAMS, ipopt, N = 150 steps of 1.3333 h]
+========================================================================
+  start             J (g h/L)    Sin s1    Sin s2    Sin s3     I0 s1     I0 s2     I0 s3   solved
+  notebook_guess      6.69565    0.0000    0.5907    1.1992    118.81    118.99    119.31   yes
+  low_light           6.69565    0.0000    0.5907    1.1992    118.81    118.99    119.31   yes
+  high_feed           6.69565    0.0000    0.5907    1.1992    118.81    118.99    119.31   yes
+
+Best point
+  J = 6.69565 g h/L   (hackathon convention: objective = -J = -6.69565)
+  piece      time window (h)        Sin (g/L)       I0
+  s1          0.00 to   66.67         0.0000       118.81
+  s2         66.67 to  133.33         0.5907       118.99
+  s3        133.33 to  200.00         1.1992       119.31
+
+  End of batch: X = 0.3683 g/L, S = 0.0405 g/L, P = 0.0914 g/L
+  Largest equation residual at this point = 0.0000000000
+  Starts solved: 3 of 3
