@@ -1,0 +1,4 @@
+model,training_seconds,overall_nrmse,b30_nrmse,event_nrmse,notebook_cell
+attention,534.54,0.0959,0.154,0.0977,22
+gru,1108.27,0.0911,0.1499,0.0916,26
+blend,1642.81,0.0922,0.151,0.093,27
