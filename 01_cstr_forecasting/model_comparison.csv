@@ -1,0 +1,3 @@
+candidate,why_it_may_work,configuration,val_overall_nrmse,val_B30_nrmse,val_event_nrmse,primary_warning_15min,warning_recall_15min,missed_warnings_15min,train_time_seconds,keep_or_stop,team_final_model,short_conclusion
+Persistence,Reference no-change forecast,baseline,,,,,,,0,keep,no,Common baseline
+RNN (recurrent NN),Sequence model reads the 60-min past in time order and carries a hidden state; suits a reactor whose response depends on its recent trajectory,hidden=32 1 layer 60 epochs seed 2026,0.1079,0.2062,0.1119,off_spec_low_B,0.716,123,15.3,keep,no,Beats persistence (+0.810 skill) and Day-2 MLP by ~25%; B@30 is the bottleneck and 15-min off-spec recall is the weak spot
