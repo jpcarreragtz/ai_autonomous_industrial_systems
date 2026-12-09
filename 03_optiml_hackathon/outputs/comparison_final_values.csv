@@ -1,0 +1,5 @@
+algorithm,seed_0,seed_1,seed_2,final_mean_best,notebook_final_mean_best
+my_algorithm,-6.6109,-6.6392,-6.6952,-6.6484,-6.6384
+random_search,-2.1219,-2.3450,-2.6862,-2.3844,-2.3844
+pso_red_f_v2,-5.3955,-6.0113,-3.3195,-4.9088,-4.9088
+opt_cobyla,-4.2215,-5.3630,-5.0381,-4.8742,-4.8714
