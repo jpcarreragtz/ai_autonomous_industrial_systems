@@ -1,0 +1,5 @@
+scope                                        n_rows  alarmed_rows  alarm_burden_pct
+-------------------------------------------  ------  ------------  ----------------
+all rows outside known fault windows          13832           132              0.95
+same, excluding rows shared with validation   11456           109              0.95
+(2 rows)

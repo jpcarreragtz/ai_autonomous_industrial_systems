@@ -1,0 +1,6 @@
+dataset     n_rows  rows_co2_near_6  pct_co2_near_6  rows_pump_near_20  pct_pump_near_20
+----------  ------  ---------------  --------------  -----------------  ----------------
+train        19082              372            1.95                  0                 0
+validation    2526              638           25.26               1051             41.61
+final_test   15507             1352            8.72               1089              7.02
+(3 rows)

@@ -1,0 +1,8 @@
+event_no  start_row  end_row  span_rows  merged_runs  matches
+--------  ---------  -------  ---------  -----------  ------------------
+       1        705      809        105            1  pH disturbance
+       2       5094     5460        367            1  low air + high CO2
+       3       9887     9930         44            1  extra event
+       4      10863    11467        605            2  low air + high CO2
+       5      13318    13911        594            1  high air
+(5 rows)

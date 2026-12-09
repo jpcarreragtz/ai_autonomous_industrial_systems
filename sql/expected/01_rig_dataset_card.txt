@@ -1,0 +1,10 @@
+dataset     fault_label                n_rows  first_sample  last_sample
+----------  -------------------------  ------  ------------  -----------
+train       normal_calibration          19082             1        47851
+validation  not_in_known_fault_window    2376             1         4999
+validation  pH disturbance                150          1401         1699
+final_test  not_in_known_fault_window   13832             1        30759
+final_test  low air + high CO2            925         10101        22649
+final_test  high air                      600         26401        27599
+final_test  pH disturbance                150          1401         1699
+(7 rows)

@@ -1,0 +1,5 @@
+split       pct_minutes_T_high  runs_with_T_high  pct_minutes_B_low  runs_with_B_low  runs
+----------  ------------------  ----------------  -----------------  ---------------  ----
+train                     6.61                34              10.05               40    40
+validation                4.86                 6               7.35               10    10
+(2 rows)

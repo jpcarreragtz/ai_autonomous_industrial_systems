@@ -1,0 +1,8 @@
+dataset     fault_label         start_row  end_row  n_rows
+----------  ------------------  ---------  -------  ------
+validation  pH disturbance            706      855     150
+final_test  pH disturbance            706      855     150
+final_test  low air + high CO2       5094     5468     375
+final_test  low air + high CO2      10897    11446     550
+final_test  high air                13323    13922     600
+(5 rows)

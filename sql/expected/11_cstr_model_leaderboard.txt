@@ -1,0 +1,9 @@
+model        author           overall_nrmse  b30_nrmse  skill_vs_persistence
+-----------  ---------------  -------------  ---------  --------------------
+gru          team                    0.0911     0.1499                 0.839
+blend        team                    0.0922      0.151                 0.837
+attention    team                    0.0959      0.154                 0.831
+rnn          JP                      0.1079     0.2062                  0.81
+mlp_day2     course baseline          0.154     0.2009                 0.729
+persistence  course baseline         0.5673     0.8188                     0
+(6 rows)

@@ -1,0 +1,7 @@
+fault_label         start_row  end_row  detected  pct_of_window_flagged
+------------------  ---------  -------  --------  ---------------------
+pH disturbance            706      855         1                   69.3
+low air + high CO2       5094     5468         1                   97.9
+low air + high CO2      10897    11446         1                    100
+high air                13323    13922         1                   98.2
+(4 rows)
