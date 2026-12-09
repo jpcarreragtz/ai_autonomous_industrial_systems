@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# macOS / iCloud
+.DS_Store
+*.icloud
+
+# ---------------------------------------------------------------------------
+# Course material that is NOT mine and is NOT versioned here.
+# It lives in the course's public repositories and is downloaded, with a
+# fingerprint check, by:  python setup_course_files.py
+# ---------------------------------------------------------------------------
+# CSTR project: datasets and the course team's starter code
+01_cstr_forecasting/data/
+01_cstr_forecasting/cstr_project/
+01_cstr_forecasting/mlp_tutorial.py
+# CO2 rig project: datasets
+02_co2_rig_anomaly_detection/train/
+02_co2_rig_anomaly_detection/test/
+# Lecture slides, if a copy is kept next to the notes
+course_notes/slides/
+
+# Things that can be regenerated
+*.db
+*.npy
+*.pt
+*.npz
+
+# GAMS working files (the .gms, the results .txt and the solution .csv are kept)
+*.lst
+*.log
+*.lxi
+*.gdx
+ipopt.opt
+225*/

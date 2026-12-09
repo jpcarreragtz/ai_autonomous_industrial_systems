@@ -1,0 +1,15 @@
+# Everything needed to run every part of this repository.
+# Tested in December 2026 with Python 3.13 on Linux; the projects were first
+# run in July/August 2026 with Python 3.14 on macOS.
+numpy>=2.0,<3
+pandas>=2.2,<4
+scipy>=1.13,<2
+scikit-learn>=1.5,<2
+matplotlib>=3.8,<4
+torch>=2.7,<3          # project 01 (RNN, GRU)
+plotly>=5              # project 03: the hackathon notebook draws with plotly
+jupyter                # to open and run the notebooks
+# Project 02 also has its own pinned file, 02_co2_rig_anomaly_detection/requirements.txt,
+# with the exact versions its 48 result checks were frozen against.
+# The SQL layer needs nothing extra: sqlite3 is part of Python.
+# The GAMS extension needs GAMS itself (https://www.gams.com), not a Python package.
